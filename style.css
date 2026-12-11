@@ -1,0 +1,388 @@
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 12px #00000020;
+}
+
+.logo h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.logo p {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #2563eb;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+    width: 92%;
+    max-width: 1500px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+section h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* INDICADORES DO DASHBOARD */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.indicador {
+    background-color: white;
+    padding: 25px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000010;
+    border-left: 6px solid #2563eb;
+    transition: 0.3s;
+}
+
+.indicador:hover {
+    transform: translateY(-5px);
+}
+
+.indicador h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.indicador span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.total {
+    border-color: #2563eb;
+}
+
+.disponivel {
+    border-color: #16a34a;
+}
+
+.transito {
+    border-color: #0284c7;
+}
+
+.manutencao {
+    border-color: #dc2626;
+}
+
+.entregas {
+    border-color: #7c3aed;
+}
+
+.financeiro {
+    border-color: #d97706;
+}
+
+/* FORMULÁRIOS */
+
+form {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb20;
+}
+
+/* BOTÕES */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-editar {
+    background-color: #d97706;
+}
+
+.btn-editar:hover {
+    background-color: #b45309;
+}
+
+.btn-excluir {
+    background-color: #dc2626;
+}
+
+.btn-excluir:hover {
+    background-color: #b91c1c;
+}
+
+/* PESQUISA E FILTROS */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 6px solid #2563eb;
+    box-shadow: 0 4px 12px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: #0f172a;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card p {
+    margin-bottom: 12px;
+    color: #475569;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* CORES DINÂMICAS DOS VEÍCULOS */
+
+.card.disponivel {
+    border-left-color: #16a34a;
+}
+
+.card.transito {
+    border-left-color: #0284c7;
+}
+
+/* CLASSE ERRO EXIGIDA PELO PROFESSOR */
+
+.card.erro {
+    background-color: #fef2f2;
+    border-left-color: #dc2626;
+}
+
+.card.erro h3 {
+    color: #b91c1c;
+}
+
+/* STATUS DOS VEÍCULOS */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.status.disponivel {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status.transito {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.status.manutencao {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* BOTÕES DOS CARDS */
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.acoes button {
+    flex: 1;
+}
+
+/* RODAPÉ DOS CARDS DE ENTREGAS */
+/* FLEXBOX EXIGIDO PELO PROFESSOR */
+
+.rodape-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* RODAPÉ DO SISTEMA */
+
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .cabecalho {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    input,
+    select,
+    form button {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .indicador span {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+}

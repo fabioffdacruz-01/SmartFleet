@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFleet | Gestão de Frotas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">
+            <h1>🚛 SmartFleet</h1>
+            <p>Sistema Inteligente de Gestão de Frotas</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#veiculos">Veículos</a>
+            <a href="#entregas">Entregas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="dashboard">
+            <h2>Painel de Operações</h2>
+            <p>Monitoramento e gerenciamento da frota logística.</p>
+
+            <div class="indicadores">
+
+                <div class="indicador total">
+                    <h3>🚛 Total de Veículos</h3>
+                    <span id="totalVeiculos">0</span>
+                </div>
+
+                <div class="indicador disponivel">
+                    <h3>🟢 Disponíveis</h3>
+                    <span id="totalDisponiveis">0</span>
+                </div>
+
+                <div class="indicador transito">
+                    <h3>🔵 Em Trânsito</h3>
+                    <span id="totalTransito">0</span>
+                </div>
+
+                <div class="indicador manutencao">
+                    <h3>🔴 Manutenção</h3>
+                    <span id="totalManutencao">0</span>
+                </div>
+
+                <div class="indicador entregas">
+                    <h3>📦 Total de Entregas</h3>
+                    <span id="totalEntregas">0</span>
+                </div>
+
+                <div class="indicador financeiro">
+                    <h3>💰 Valor das Cargas</h3>
+                    <span id="valorTotal">R$ 0,00</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="veiculos">
+
+            <h2>Gerenciamento de Veículos</h2>
+
+            <form id="formVeiculo">
+
+                <input type="hidden" id="veiculoEdicaoId">
+
+                <input type="text" id="placa"
+                    placeholder="Placa do veículo" required>
+
+                <input type="text" id="modelo"
+                    placeholder="Modelo do veículo" required>
+
+                <input type="text" id="motorista"
+                    placeholder="Nome do motorista" required>
+
+                <select id="status" required>
+                    <option value="">Selecione o status</option>
+                    <option value="Disponível">Disponível</option>
+                    <option value="Em Trânsito">Em Trânsito</option>
+                    <option value="Manutenção">Manutenção</option>
+                </select>
+
+                <button type="submit" id="btnVeiculo">
+                    Salvar Veículo
+                </button>
+
+            </form>
+
+            <div class="filtros">
+
+                <input type="search" id="pesquisaVeiculo"
+                    placeholder="Pesquisar veículo...">
+
+                <select id="filtroStatus">
+                    <option value="">Todos os status</option>
+                    <option value="Disponível">Disponível</option>
+                    <option value="Em Trânsito">Em Trânsito</option>
+                    <option value="Manutenção">Manutenção</option>
+                </select>
+
+            </div>
+
+            <div id="listaVeiculos" class="cards"></div>
+
+        </section>
+
+        <section id="entregas">
+
+            <h2>Gerenciamento de Entregas</h2>
+
+            <form id="formEntrega">
+
+                <input type="hidden" id="entregaEdicaoId">
+
+                <select id="veiculoId" required>
+                    <option value="">Selecione o veículo</option>
+                </select>
+
+                <input type="text" id="destino"
+                    placeholder="Destino (Cidade/UF)" required>
+
+                <input type="number" id="valorCarga"
+                    placeholder="Valor da carga"
+                    min="0" step="0.01" required>
+
+                <input type="date" id="prazo" required
+                    aria-label="Prazo da entrega">
+
+                <button type="submit" id="btnEntrega">
+                    Salvar Entrega
+                </button>
+
+            </form>
+
+            <div id="listaEntregas" class="cards"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SmartFleet © 2026</p>
+        <p>Projeto Integrador Final - Desenvolvimento de Interfaces</p>
+        <p>Desenvolvido por Fabio Cruz e Vinicius</p>
+    </footer>
+
+</body>
+</html>
